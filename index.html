@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌫️ Michael Vape Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d1f42 50%, #1e2842 100%);
+            min-height: 100vh;
+            color: #f0f0f5;
+        }
+        header {
+            background: linear-gradient(90deg, #00b4b4, #00c896);
+            color: #14141e;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 6px 25px rgba(0, 196, 150, 0.35);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-title {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .cart-link {
+            font-size: 16px;
+            background: rgba(0,0,0,0.18);
+            padding: 8px 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #14141e;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .cart-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .user-greeting {
+            font-size: 15px;
+            font-weight: 600;
+            color: #14141e;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 20px;
+        }
+        .search-bar {
+            padding: 20px;
+            background: rgba(30, 30, 50, 0.7);
+            border-bottom: 2px solid rgba(0, 200, 150, 0.25);
+            display: flex;
+            gap: 12px;
+            max-width: 1150px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        #searchInput {
+            flex-grow: 1;
+            min-width: 250px;
+            padding: 14px 22px;
+            border: 2px solid #00b4b4;
+            border-radius: 30px;
+            background: rgba(20, 20, 40, 0.85);
+            color: #f0fff8;
+            font-size: 17px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        #searchInput:focus {
+            border-color: #00ffa6;
+            box-shadow: 0 0 18px rgba(0, 255, 166, 0.25);
+        }
+        #searchBtn {
+            padding: 14px 30px;
+            background: linear-gradient(90deg, #00b4b4, #00c896);
+            color: #14141e;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        #searchBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 200, 150, 0.4);
+        }
+        .category-bar {
+            padding: 15px 20px;
+            background: rgba(40, 40, 65, 0.55);
+            border-bottom: 2px solid rgba(0, 200, 150, 0.2);
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .category-btn {
+            padding: 10px 22px;
+            background: rgba(55, 55, 85, 0.6);
+            color: #c8ffe8;
+            border: 2px solid rgba(0, 200, 150, 0.25);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .category-btn:hover {
+            border-color: #00e0a8;
+            background: rgba(65, 65, 100, 0.65);
+            transform: translateY(-2px);
+        }
+        .category-btn.active {
+            background: linear-gradient(90deg, #00b4b4, #00c896);
+            color: #14141e;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(0, 200, 150, 0.35);
+            font-weight: 700;
+        }
+        .container {
+            padding: 25px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 28px;
+            margin: 25px 0;
+            color: #00ffcc;
+            border-bottom: 3px solid rgba(0, 200, 150, 0.25);
+            padding-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+        }
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+        .product-card {
+            border: 2px solid rgba(0, 200, 150, 0.2);
+            border-radius: 16px;
+            width: 230px;
+            text-align: center;
+            overflow: hidden;
+            background: rgba(45, 45, 70, 0.7);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            transition: all 0.35s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 200, 150, 0.25);
+            border-color: #00e0a8;
+        }
+        .product-card .img-container {
+            width: 100%;
+            height: 170px;
+            background: rgba(45, 45, 70, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-card .img-placeholder {
+            color: #889999;
+            font-size: 13px;
+            text-align: center;
+            padding: 15px;
+        }
+        .product-card h3 {
+            font-size: 15px;
+            padding: 12px 15px 6px 15px;
+            text-align: left;
+            color: #e8fff8;
+            font-weight: 700;
+            line-height: 1.4;
+            min-height: 64px;
+        }
+        .price {
+            color: #00ffb3;
+            font-weight: 900;
+            font-size: 22px;
+            padding: 6px 15px;
+            text-align: left;
+            text-shadow: 0 0 8px rgba(0, 255, 179, 0.15);
+        }
+        .stock {
+            font-size: 13px;
+            color: #b3e6cc;
+            padding: 4px 15px 10px 15px;
+            text-align: left;
+            font-weight: 500;
+        }
+        .add-cart-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #009999, #00b386);
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .add-cart-btn:hover {
+            background: linear-gradient(90deg, #00b3b3, #00cc99);
+            letter-spacing: 1px;
+        }
+        .empty-msg {
+            text-align: center;
+            padding: 80px 30px;
+            color: #99b3b3;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        @media (max-width: 520px) {
+            .product-grid { justify-content: center; }
+            .search-bar { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-title">🌫️ Michael Vape Hub</div>
+        <div class="header-links" id="headerLinks">
+            <!-- Auth links will be inserted here by JavaScript -->
+        </div>
+    </header>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Search for products...">
+        <button id="searchBtn">SEARCH</button>
+    </div>
+
+    <div class="category-bar">
+        <button class="category-btn active" data-category="all">🔥 All Products</button>
+        <button class="category-btn" data-category="vape">📦 Vape Devices</button>
+        <button class="category-btn" data-category="juice">🍧 Vape Juice</button>
+        <button class="category-btn" data-category="pod">🔌 Pods & Cartridges</button>
+        <button class="category-btn" data-category="coil">⚡ Coils</button>
+        <button class="category-btn" data-category="accessory">🎒 Accessories</button>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title" id="currentCategory">🔥 All Products</h2>
+        <div id="productList" class="product-grid"></div>
+    </div>
+
+    <script src="products.js"></script>
+    <script>
+        // ========== AUTH SESSION MANAGEMENT ==========
+        function getCurrentUser() {
+            const user = localStorage.getItem('vapeShopCurrentUser');
+            return user ? JSON.parse(user) : null;
+        }
+
+        function logout() {
+            localStorage.removeItem('vapeShopCurrentUser');
+            window.location.reload();
+        }
+
+        function updateHeader() {
+            const headerLinks = document.getElementById('headerLinks');
+            const user = getCurrentUser();
+            
+            if (user) {
+                headerLinks.innerHTML = `
+                    <span class="user-greeting">👤 Hi, ${user.name}</span>
+                    <button class="cart-link" onclick="logout()">🚪 Logout</button>
+                    <a href="cart.html" class="cart-link">🛒 View Cart</a>
+                `;
+            } else {
+                headerLinks.innerHTML = `
+                    <a href="login.html" class="cart-link">🔐 Login</a>
+                    <a href="register.html" class="cart-link">📝 Register</a>
+                    <a href="cart.html" class="cart-link">🛒 View Cart</a>
+                `;
+            }
+        }
+
+        // ========== SHOP FUNCTIONS ==========
+        let currentCategory = "all";
+        let filteredProducts = [...products];
+
+        function getCart() {
+            const cart = localStorage.getItem('vapeCart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('vapeCart', JSON.stringify(cart));
+        }
+
+        function applyCategory(category) {
+            currentCategory = category;
+            if (category === "all") {
+                filteredProducts = [...products];
+            } else {
+                filteredProducts = products.filter(p => p.category === category);
+            }
+            document.getElementById("currentCategory").textContent = categoryNames[category];
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.category === category);
+            });
+            document.getElementById("searchInput").placeholder = `🔍 Search in ${categoryNames[category].replace(/^[^\s]+\s/, '')}...`;
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const container = document.getElementById("productList");
+            container.innerHTML = "";
+            if (filteredProducts.length === 0) {
+                container.innerHTML = `<p class="empty-msg">😕 No products found. Try a different search or category!</p>`;
+                return;
+            }
+            filteredProducts.forEach((p, idx) => {
+                const originalIndex = products.indexOf(p);
+                container.innerHTML += `
+                <div class="product-card">
+                    <div class="img-container">
+                        <img src="${p.image}" alt="${p.name}" 
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;">
+                            <span style="font-size:28px;margin-bottom:8px;">📷</span>
+                            <span>${p.image}</span>
+                            <span style="font-size:11px;color:#666;margin-top:5px;">Image not found</span>
+                        </div>
+                    </div>
+                    <h3>${p.name}</h3>
+                    <p class="price">₱${p.price.toFixed(2)}</p>
+                    <p class="stock">📦 In Stock: ${p.stock} pcs</p>
+                    <button class="add-cart-btn" onclick="addToCart(${originalIndex})">➕ ADD TO CART</button>
+                </div>
+                `;
+            });
+        }
+
+        function addToCart(originalIndex) {
+            const selectedProduct = products[originalIndex];
+            let cart = getCart();
+            const existingItem = cart.find(item => item.name === selectedProduct.name);
+            
+            if (existingItem) {
+                if (existingItem.quantity < selectedProduct.stock) {
+                    existingItem.quantity++;
+                    saveCart(cart);
+                    alert(`✅ Updated: "${selectedProduct.name}"\nQuantity: ${existingItem.quantity}`);
+                } else {
+                    alert(`⚠️ Only ${selectedProduct.stock} available in stock!`);
+                }
+            } else {
+                cart.push({
+                    name: selectedProduct.name,
+                    price: selectedProduct.price,
+                    quantity: 1,
+                    image: selectedProduct.image
+                });
+                saveCart(cart);
+                alert(`✅ Added to cart:\n"${selectedProduct.name}"\nPrice: ₱${selectedProduct.price.toFixed(2)}`);
+            }
+        }
+
+        document.getElementById("searchBtn").addEventListener("click", performSearch);
+        document.getElementById("searchInput").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") performSearch();
+        });
+
+        function performSearch() {
+            const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+            if (!keyword) {
+                filteredProducts = [...products];
+                currentCategory = "all";
+                document.getElementById("currentCategory").textContent = categoryNames.all;
+                document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelector('[data-category="all"]').classList.add('active');
+                renderProducts();
+                return;
+            }
+            
+            filteredProducts = products.filter(p => {
+                const nameMatch = p.name.toLowerCase().includes(keyword);
+                const categoryKeywords = searchKeywords[p.category] || [];
+                const keywordMatch = categoryKeywords.some(k => k.includes(keyword) || keyword.includes(k));
+                return nameMatch || keywordMatch;
+            });
+            
+            document.getElementById("currentCategory").textContent = `🔍 Search: "${keyword}"`;
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            renderProducts();
+        }
+
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                applyCategory(this.dataset.category);
+                document.getElementById("searchInput").value = "";
+            });
+        });
+
+        // Initialize header and products on page load
+        updateHeader();
+        renderProducts();
+    </script>
+</body>
+</html>
+

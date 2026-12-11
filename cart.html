@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛒 Your Cart — Michael Vape Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d1f42 50%, #1e2842 100%);
+            min-height: 100vh;
+            color: #f0f0f5;
+        }
+        header {
+            background: linear-gradient(90deg, #00b4b4, #00c896);
+            color: #14141e;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 6px 25px rgba(0, 196, 150, 0.35);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-title {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .back-link {
+            font-size: 16px;
+            background: rgba(0,0,0,0.18);
+            padding: 8px 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #14141e;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .user-greeting {
+            font-size: 15px;
+            font-weight: 600;
+            color: #14141e;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 25px;
+        }
+        .page-title {
+            font-size: 32px;
+            color: #00ffcc;
+            margin-bottom: 30px;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            background: rgba(45, 45, 70, 0.7);
+            border: 2px solid rgba(0, 200, 150, 0.2);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            gap: 15px;
+        }
+        .cart-item:hover {
+            border-color: #00e0a8;
+            box-shadow: 0 4px 15px rgba(0, 200, 150, 0.15);
+        }
+        .item-img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+        }
+        .item-details {
+            flex: 1;
+            min-width: 200px;
+        }
+        .item-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: #e8fff8;
+            margin-bottom: 6px;
+        }
+        .item-price {
+            font-size: 19px;
+            font-weight: 900;
+            color: #00ffb3;
+        }
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .qty-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(90deg, #009999, #00b386);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .qty-btn:hover {
+            transform: scale(1.15);
+        }
+        .qty-display {
+            font-size: 20px;
+            font-weight: 800;
+            min-width: 35px;
+            text-align: center;
+            color: #00ffcc;
+        }
+        .remove-btn {
+            padding: 10px 18px;
+            background: linear-gradient(90deg, #cc3344, #ee4455);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .remove-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 12px rgba(238, 68, 85, 0.35);
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 80px 30px;
+            color: #99b3b3;
+        }
+        .empty-cart h2 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #779988;
+        }
+        .empty-cart p {
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+        .shop-btn {
+            padding: 14px 35px;
+            background: linear-gradient(90deg, #00b4b4, #00c896);
+            color: #14141e;
+            border: none;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .shop-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 200, 150, 0.4);
+        }
+        .summary-box {
+            margin-top: 35px;
+            background: rgba(45, 45, 70, 0.7);
+            border: 2px solid rgba(0, 200, 150, 0.25);
+            border-radius: 16px;
+            padding: 25px 30px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            padding: 10px 0;
+        }
+        .summary-row.total {
+            font-size: 26px;
+            font-weight: 900;
+            color: #00ffcc;
+            border-top: 2px solid rgba(0, 200, 150, 0.25);
+            margin-top: 10px;
+            padding-top: 15px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        .clear-btn {
+            padding: 12px 28px;
+            background: transparent;
+            color: #ff8899;
+            border: 2px solid #ff5566;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .clear-btn:hover {
+            background: rgba(255, 85, 102, 0.15);
+        }
+        .checkout-btn {
+            padding: 12px 35px;
+            background: linear-gradient(90deg, #00b4b4, #00c896);
+            color: #14141e;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+        .checkout-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(0, 200, 150, 0.4);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            justify-content: center;
+            align-items: flex-start;
+            z-index: 200;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .payment-modal {
+            background: linear-gradient(145deg, #2a2a48, #1f1f38);
+            border: 2px solid rgba(0, 200, 150, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 520px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            margin: auto;
+        }
+        .payment-modal h2 {
+            color: #00ffcc;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .total-preview {
+            background: rgba(0, 200, 150, 0.08);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .total-preview span:first-child {
+            font-size: 15px;
+            color: #99b3b3;
+        }
+        .total-preview span:last-child {
+            font-size: 24px;
+            font-weight: 900;
+            color: #00ffcc;
+            margin-left: 8px;
+        }
+        .payment-option {
+            display: flex;
+            align-items: center;
+            background: rgba(50, 50, 80, 0.5);
+            border: 2px solid rgba(0, 200, 150, 0.15);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .payment-option:hover {
+            border-color: #00e0a8;
+            background: rgba(60, 60, 95, 0.6);
+        }
+        .payment-option.selected {
+            border-color: #00c896;
+            background: rgba(0, 200, 150, 0.1);
+            box-shadow: 0 0 12px rgba(0, 200, 150, 0.2);
+        }
+        .payment-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            accent-color: #00c896;
+            cursor: pointer;
+        }
+        .payment-icon {
+            font-size: 28px;
+            margin-right: 15px;
+        }
+        .payment-label {
+            flex: 1;
+        }
+        .payment-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: #e8fff8;
+        }
+        .payment-desc {
+            font-size: 13px;
+            color: #99b3b3;
+            margin-top: 3px;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: rgba(40, 40, 65, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 18px;
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+        }
+        .form-section h3 {
+            font-size: 16px;
+            color: #00e0a8;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 200, 150, 0.25);
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00c896;
+            box-shadow: 0 0 6px rgba(0, 200, 150, 0.2);
+        }
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        .info-note {
+            font-size: 12px;
+            color: #888;
+            margin-top: -8px;
+            margin-bottom: 12px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .cancel-btn {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            color: #b3b3cc;
+            border: 2px solid #555577;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .cancel-btn:hover {
+            border-color: #8888aa;
+            color: #ddddee;
+        }
+        .confirm-btn {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(90deg, #00b4b4, #00c896);
+            color: #14141e;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .confirm-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 15px rgba(0, 200, 150, 0.4);
+        }
+        .confirm-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            text-align: center;
+            display: none;
+        }
+        .success-modal.active {
+            display: block;
+        }
+        .success-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        .success-modal h2 {
+            color: #00ffcc;
+            margin-bottom: 10px;
+        }
+        .success-modal p {
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-title">🛒 Your Shopping Cart</div>
+        <div class="header-links" id="headerLinks">
+            <!-- Auth links will be inserted here by JavaScript -->
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">🛍️ Shopping Cart</h1>
+        <div id="cartContent"></div>
+    </div>
+
+    <!-- Payment & Checkout Modal -->
+    <div id="paymentModal" class="modal-overlay">
+        <div class="payment-modal" id="paymentFormContent">
+            <h2>💳 Checkout — Select Payment Method</h2>
+            <div class="total-preview">
+                <span>Total Amount to Pay:</span>
+                <span id="modalTotal">₱0.00</span>
+            </div>
+
+            <!-- Payment Options -->
+            <label class="payment-option" id="opt-cod" onclick="selectPayment('cod')">
+                <input type="radio" name="payment" value="cod">
+                <span class="payment-icon">💰</span>
+                <div class="payment-label">
+                    <div class="payment-name">Cash on Delivery</div>
+                    <div class="payment-desc">Pay when your order arrives at your doorstep</div>
+                </div>
+            </label>
+
+            <label class="payment-option" id="opt-gcash" onclick="selectPayment('gcash')">
+                <input type="radio" name="payment" value="gcash">
+                <span class="payment-icon">📱</span>
+                <div class="payment-label">
+                    <div class="payment-name">GCash</div>
+                    <div class="payment-desc">Send payment via GCash — instant confirmation</div>
+                </div>
+            </label>
+
+            <label class="payment-option" id="opt-maya" onclick="selectPayment('maya')">
+                <input type="radio" name="payment" value="maya">
+                <span class="payment-icon">💙</span>
+                <div class="payment-label">
+                    <div class="payment-name">Maya</div>
+                    <div class="payment-desc">Pay securely using your Maya account</div>
+                </div>
+            </label>
+
+            <label class="payment-option" id="opt-card" onclick="selectPayment('card')">
+                <input type="radio" name="payment" value="card">
+                <span class="payment-icon">💳</span>
+                <div class="payment-label">
+                    <div class="payment-name">Credit / Debit Card</div>
+                    <div class="payment-desc">Visa, Mastercard — secure online payment</div>
+                </div>
+            </label>
+
+            <!-- ===== FORM: Cash on Delivery ===== -->
+            <div class="form-section" id="form-cod">
+                <h3>📍 Delivery Information</h3>
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="cod-name" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Contact Number *</label>
+                    <input type="tel" id="cod-phone" placeholder="e.g. 0917-123-4567">
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address *</label>
+                    <textarea id="cod-address" rows="3" placeholder="House No., Street, Barangay, City, Province"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date</label>
+                    <input type="date" id="cod-date">
+                </div>
+                <div class="info-note">💡 You will pay in cash when the item arrives at your address.</div>
+            </div>
+
+            <!-- ===== FORM: GCash ===== -->
+            <div class="form-section" id="form-gcash">
+                <h3>📱 GCash Payment Details</h3>
+                <div class="form-group">
+                    <label>Your Full Name *</label>
+                    <input type="text" id="gcash-name" placeholder="Name used in GCash account">
+                </div>
+                <div class="form-group">
+                    <label>GCash Registered Mobile Number *</label>
+                    <input type="tel" id="gcash-number" placeholder="e.g. 0917-123-4567">
+                </div>
+                <div class="form-group">
+                    <label>Transaction Reference Number *</label>
+                    <input type="text" id="gcash-ref" placeholder="Enter reference no. from your payment">
+                </div>
+                <div class="info-note">
+                    💡 Send payment to: <strong>0917-XXX-XXXX (Michael Vape Hub)</strong><br>
+                    Then enter the reference number from your receipt above.
+                </div>
+            </div>
+
+            <!-- ===== FORM: Maya ===== -->
+            <div class="form-section" id="form-maya">
+                <h3>💙 Maya Payment Details</h3>
+                <div class="form-group">
+                    <label>Account Holder Name *</label>
+                    <input type="text" id="maya-name" placeholder="Name on your Maya account">
+                </div>
+                <div class="form-group">
+                    <label>Maya Account Number / Mobile No. *</label>
+                    <input type="tel" id="maya-number" placeholder="e.g. 0917-123-4567">
+                </div>
+                <div class="form-group">
+                    <label>Payment Confirmation Code *</label>
+                    <input type="text" id="maya-ref" placeholder="Enter confirmation code">
+                </div>
+                <div class="info-note">💡 Payment will be verified within 1–2 hours. You will receive a confirmation message.</div>
+            </div>
+
+            <!-- ===== FORM: Credit/Debit Card ===== -->
+            <div class="form-section" id="form-card">
+                <h3>💳 Card Information</h3>
+                <div class="form-group">
+                    <label>Cardholder Name *</label>
+                    <input type="text" id="card-name" placeholder="Enter name as shown on card">
+                </div>
+                <div class="form-group">
+                    <label>Card Number *</label>
+                    <input type="text" id="card-number" placeholder="XXXX — XXXX — XXXX — XXXX" maxlength="19">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Expiry Date *</label>
+                        <input type="text" id="card-expiry" placeholder="MM / YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV / CVC *</label>
+                        <input type="password" id="card-cvv" placeholder="•••" maxlength="4">
+                    </div>
+                </div>
+                <div class="info-note">🔒 Your card details are securely processed. We do not store your full card information.</div>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="cancel-btn" onclick="closePaymentModal()">← Cancel</button>
+                <button class="confirm-btn" id="confirmPaymentBtn" onclick="confirmOrder()" disabled>✅ CONFIRM ORDER</button>
+            </div>
+        </div>
+
+        <!-- Success Message Modal -->
+        <div class="payment-modal success-modal" id="successModal">
+            <div class="success-icon">🎉</div>
+            <h2>Order Confirmed!</h2>
+            <p id="successMsg">Thank you for your purchase! We will process your order immediately.</p>
+            <button class="confirm-btn" onclick="closeAndClear()">✓ GOT IT</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== AUTH SESSION MANAGEMENT ==========
+        function getCurrentUser() {
+            const user = localStorage.getItem('vapeShopCurrentUser');
+            return user ? JSON.parse(user) : null;
+        }
+
+        function logout() {
+            localStorage.removeItem('vapeShopCurrentUser');
+            window.location.reload();
+        }
+
+        function updateHeader() {
+            const headerLinks = document.getElementById('headerLinks');
+            const user = getCurrentUser();
+            
+            if (user) {
+                headerLinks.innerHTML = `
+                    <span class="user-greeting">👤 Hi, ${user.name}</span>
+                    <button class="back-link" onclick="logout()">🚪 Logout</button>
+                    <a href="index.html" class="back-link">← CONTINUE SHOPPING</a>
+                `;
+            } else {
+                headerLinks.innerHTML = `
+                    <a href="login.html" class="back-link">🔐 Login</a>
+                    <a href="register.html" class="back-link">📝 Register</a>
+                    <a href="index.html" class="back-link">← CONTINUE SHOPPING</a>
+                `;
+            }
+        }
+
+        // ========== CART & CHECKOUT FUNCTIONS ==========
+        let selectedPaymentMethod = null;
+
+        function getCart() {
+            const cart = localStorage.getItem('vapeCart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('vapeCart', JSON.stringify(cart));
+        }
+
+        function calculateTotal() {
+            const cart = getCart();
+            return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+
+        function renderCart() {
+            const cartContent = document.getElementById('cartContent');
+            const cart = getCart();
+
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="empty-cart">
+                        <h2>🛒 Your cart is empty!</h2>
+                        <p>Looks like you haven't added any products yet.</p>
+                        <a href="index.html" class="shop-btn">🛍️ START SHOPPING</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+            });
+
+            cartContent.innerHTML = `
+                ${cart.map((item, index) => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}" class="item-img">
+                    <div class="item-details">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-price">₱${item.price.toFixed(2)} each</div>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty(${index}, -1)">−</button>
+                        <span class="qty-display">${item.quantity}</span>
+                        <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                    </div>
+                    <button class="remove-btn" onclick="removeItem(${index})">🗑️ Remove</button>
+                </div>
+                `).join('')}
+
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>₱${total.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping Fee</span>
+                        <span>₱60.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span>₱${(total + 60).toFixed(2)}</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="clear-btn" onclick="clearCart()">🗑️ Clear Cart</button>
+                    <button class="checkout-btn" onclick="openPaymentModal()">💳 PROCEED TO CHECKOUT</button>
+                </div>
+            `;
+        }
+
+        function changeQty(index, delta) {
+            const cart = getCart();
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart(cart);
+            renderCart();
+        }
+
+        function removeItem(index) {
+            const cart = getCart();
+            cart.splice(index, 1);
+            saveCart(cart);
+            renderCart();
+        }
+
+        function clearCart() {
+            if (confirm('Clear all items from your cart?')) {
+                localStorage.removeItem('vapeCart');
+                renderCart();
+            }
+        }
+
+        function openPaymentModal() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            selectedPaymentMethod = null;
+            document.getElementById('modalTotal').textContent = '₱' + (calculateTotal() + 60).toFixed(2);
+            document.getElementById('paymentModal').classList.add('active');
+            document.getElementById('paymentFormContent').style.display = 'block';
+            document.getElementById('successModal').classList.remove('active');
+            resetPaymentSelection();
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+            selectedPaymentMethod = null;
+        }
+
+        function resetPaymentSelection() {
+            document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelectorAll('.form-section').forEach(f => f.classList.remove('active'));
+            document.getElementById('confirmPaymentBtn').disabled = true;
+            document.querySelectorAll('input[name="payment"]').forEach(input => input.checked = false);
+        }
+
+        function selectPayment(method) {
+            resetPaymentSelection();
+            selectedPaymentMethod = method;
+            
+            document.getElementById('opt-' + method).classList.add('selected');
+            document.querySelector('#opt-' + method + ' input').checked = true;
+            document.getElementById('form-' + method).classList.add('active');
+            document.getElementById('confirmPaymentBtn').disabled = false;
+        }
+
+        function confirmOrder() {
+            if (!selectedPaymentMethod) {
+                alert('Please select a payment method first!');
+                return;
+            }
+
+            let paymentDetails = '';
+            let message = '';
+
+            switch(selectedPaymentMethod) {
+                case 'cod':
+                    const codName = document.getElementById('cod-name').value.trim();
+                    const codPhone = document.getElementById('cod-phone').value.trim();
+                    const codAddress = document.getElementById('cod-address').value.trim();
+                    if (!codName || !codPhone || !codAddress) {
+                        alert('Please fill in all delivery information!');
+                        return;
+                    }
+                    message = `Order placed with Cash on Delivery.\n\nDeliver to: ${codName}\nPhone: ${codPhone}\nAddress: ${codAddress}`;
+                    break;
+
+                case 'gcash':
+                    const gcashName = document.getElementById('gcash-name').value.trim();
+                    const gcashNumber = document.getElementById('gcash-number').value.trim();
+                    const gcashRef = document.getElementById('gcash-ref').value.trim();
+                    if (!gcashName || !gcashNumber || !gcashRef) {
+                        alert('Please fill in all GCash payment details!');
+                        return;
+                    }
+                    message = `GCash payment submitted.\n\nFrom: ${gcashName} (${gcashNumber})\nReference No.: ${gcashRef}\n\nWe will verify your payment shortly.`;
+                    break;
+
+                case 'maya':
+                    const mayaName = document.getElementById('maya-name').value.trim();
+                    const mayaNumber = document.getElementById('maya-number').value.trim();
+                    const mayaRef = document.getElementById('maya-ref').value.trim();
+                    if (!mayaName || !mayaNumber || !mayaRef) {
+                        alert('Please fill in all Maya payment details!');
+                        return;
+                    }
+                    message = `Maya payment submitted.\n\nFrom: ${mayaName} (${mayaNumber})\nConfirmation Code: ${mayaRef}\n\nWe will verify your payment shortly.`;
+                    break;
+
+                case 'card':
+                    const cardName = document.getElementById('card-name').value.trim();
+                    const cardNumber = document.getElementById('card-number').value.trim();
+                    const cardExpiry = document.getElementById('card-expiry').value.trim();
+                    const cardCvv = document.getElementById('card-cvv').value.trim();
+                    if (!cardName || !cardNumber || !cardExpiry || !cardCvv) {
+                        alert('Please fill in all card details!');
+                        return;
+                    }
+                    message = `Card payment processed securely.\n\nCardholder: ${cardName}\nCard ending: ****${cardNumber.slice(-4)}\n\nYour order is being processed. Thank you!`;
+                    break;
+            }
+
+            document.getElementById('paymentFormContent').style.display = 'none';
+            document.getElementById('successModal').classList.add('active');
+            document.getElementById('successMsg').textContent = message;
+            
+            localStorage.removeItem('vapeCart');
+        }
+
+        function closeAndClear() {
+            document.getElementById('paymentModal').classList.remove('active');
+            renderCart();
+        }
+
+        updateHeader();
+        renderCart();
+    </script>
+</body>
+</html>
